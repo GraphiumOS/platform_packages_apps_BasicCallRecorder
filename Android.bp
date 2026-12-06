@@ -1,0 +1,114 @@
+// Basic Call Recorder (com.chiller3.bcr), built from source.
+//
+// Soong port of the Android Studio project (upstream https://github.com/chenxiaolong/BCR at
+// v2.8-13-g2aaeb3b, with GraphiumOS changes: recordings list and player) that vendor/bcr
+// ships as the prebuilt "bcr". Included by vendor/graphium/config/common.mk.
+//
+// Differences from the Gradle build:
+// - Media3 (ExoPlayer), which AOSP doesn't have: player/PlaybackService.kt uses the platform
+//   MediaPlayer and MediaSession instead.
+// - kudzu, which AOSP doesn't have: built from source, libs/kudzu.
+// - BuildConfig, the resValue string and the viewBinding classes are generated ahead of time,
+//   in src_gen/ and res/values/generated.xml (gen_viewbinding.py regenerates the bindings).
+// - The locale config AGP generates is res/xml/locales_config.xml.
+
+package {
+    default_applicable_licenses: ["packages_apps_basiccallrecorder_license"],
+}
+
+license {
+    name: "packages_apps_basiccallrecorder_license",
+    visibility: [":__subpackages__"],
+    license_kinds: [
+        "SPDX-license-identifier-GPL-3.0-only",
+        "SPDX-license-identifier-BSD-3-Clause",
+    ],
+    license_text: [
+        "LICENSE",
+        "libs/kudzu/LICENSE",
+    ],
+}
+
+java_library {
+    name: "BasicCallRecorder-kudzu",
+    srcs: ["libs/kudzu/src/**/*.kt"],
+    sdk_version: "current",
+    min_sdk_version: "28",
+}
+
+android_app {
+    name: "BasicCallRecorder",
+    srcs: [
+        "src/**/*.kt",
+        "src/**/*.java",
+        "src_gen/**/*.java",
+        "src_gen/**/*.kt",
+    ],
+    resource_dirs: ["res"],
+    manifest: "AndroidManifest.xml",
+
+    sdk_version: "current",
+    min_sdk_version: "28",
+    target_sdk_version: "36",
+    privileged: true,
+    product_specific: true,
+
+    kotlin_plugins: [
+        "kotlin-parcelize-compiler-plugin",
+        "kotlin-serialize-compiler-plugin",
+    ],
+    kotlincflags: ["-Xannotation-default-target=param-property"],
+
+    optimize: {
+        enabled: false,
+    },
+
+    static_libs: [
+        "BasicCallRecorder-kudzu",
+        "androidx.activity_activity-ktx",
+        "androidx.appcompat_appcompat",
+        "androidx-constraintlayout_constraintlayout",
+        "androidx.core_core-ktx",
+        "androidx.documentfile_documentfile",
+        "androidx.fragment_fragment-ktx",
+        "androidx.lifecycle_lifecycle-livedata-ktx",
+        "androidx.lifecycle_lifecycle-runtime-ktx",
+        "androidx.lifecycle_lifecycle-viewmodel-ktx",
+        "androidx.paging_paging-runtime",
+        "androidx.preference_preference",
+        "androidx.recyclerview_recyclerview",
+        "androidx.viewpager2_viewpager2",
+        "com.google.android.material_material",
+        "kotlin-parcelize-runtime",
+        "kotlinx-coroutines-android",
+        "kotlinx_serialization_json",
+        "libphonenumber",
+    ],
+
+    required: [
+        "privapp-permissions_com.chiller3.bcr",
+        "sysconfig_com.chiller3.bcr",
+        "preinstalled-packages_com.chiller3.bcr",
+    ],
+}
+
+prebuilt_etc {
+    name: "privapp-permissions_com.chiller3.bcr",
+    src: "privapp-permissions-com.chiller3.bcr.xml",
+    sub_dir: "permissions",
+    product_specific: true,
+}
+
+prebuilt_etc {
+    name: "sysconfig_com.chiller3.bcr",
+    src: "config-com.chiller3.bcr.xml",
+    sub_dir: "sysconfig",
+    product_specific: true,
+}
+
+prebuilt_etc {
+    name: "preinstalled-packages_com.chiller3.bcr",
+    src: "preinstalled-packages-platform-bcr.xml",
+    sub_dir: "sysconfig",
+    product_specific: true,
+}

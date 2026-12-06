@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What AGP generates from resValue() in the Android Studio project's app/build.gradle.kts. -->
+<resources>
+    <string name="provider_authority" translatable="false">com.chiller3.bcr.provider</string>
+</resources>

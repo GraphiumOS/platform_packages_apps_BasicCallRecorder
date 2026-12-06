@@ -1,0 +1,5 @@
+kudzu 6.1.0 (https://github.com/copper-leaf/kudzu), BSD-3-Clause.
+Sources from Maven Central: io.github.copper-leaf:kudzu-core-jvm:6.1.0:sources
+(sha1 0f9b1aa0e9a79530ef3cd83959e24e110b51a5fc).
+Kotlin Multiplatform: commonMain, with the JVM implementation of the single expect object
+(KudzuPlatform) in place of its expect declaration, so it builds as plain Kotlin.
