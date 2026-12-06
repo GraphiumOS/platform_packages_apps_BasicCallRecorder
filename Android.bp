@@ -13,11 +13,11 @@
 // - The locale config AGP generates is res/xml/locales_config.xml.
 
 package {
-    default_applicable_licenses: ["packages_apps_basiccallrecorder_license"],
+    default_applicable_licenses: ["packages_apps_BasicCallRecorder_license"],
 }
 
 license {
-    name: "packages_apps_basiccallrecorder_license",
+    name: "packages_apps_BasicCallRecorder_license",
     visibility: [":__subpackages__"],
     license_kinds: [
         "SPDX-license-identifier-GPL-3.0-only",
@@ -96,6 +96,7 @@ prebuilt_etc {
     name: "privapp-permissions_com.chiller3.bcr",
     src: "privapp-permissions-com.chiller3.bcr.xml",
     sub_dir: "permissions",
+    filename_from_src: true,
     product_specific: true,
 }
 
@@ -103,6 +104,7 @@ prebuilt_etc {
     name: "sysconfig_com.chiller3.bcr",
     src: "config-com.chiller3.bcr.xml",
     sub_dir: "sysconfig",
+    filename_from_src: true,
     product_specific: true,
 }
 
@@ -110,5 +112,6 @@ prebuilt_etc {
     name: "preinstalled-packages_com.chiller3.bcr",
     src: "preinstalled-packages-platform-bcr.xml",
     sub_dir: "sysconfig",
+    filename_from_src: true,
     product_specific: true,
 }
